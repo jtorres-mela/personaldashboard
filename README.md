@@ -16,6 +16,11 @@ npm start
 ```
 Then open `http://127.0.0.1:3000` in your browser (or `http://127.0.0.1:$PORT` if you set `PORT`).
 
+To force the app to use the repo-local database file at `C:\Users\us27805\dashboard\data.db`, run:
+```bash
+npm run start:projectdb
+```
+
 ## Extension prototype (new tab)
 A baseline Chrome-compatible extension is included in `extension/`. It opens from the browser new-tab page, checks the local service, and launches the dashboard URL.
 
@@ -39,6 +44,8 @@ Notes:
 - Optional overrides:
   - `DASHBOARD_DATA_DIR` to set the base data folder
   - `DASHBOARD_DB_PATH` to set the exact DB file path
+- Shortcut:
+  - `npm run start:projectdb` uses the repo-local `data.db`
 
 ## Keeping `data.db` out of git
 Recommended: keep your personal `data.db` local and untracked.
@@ -80,3 +87,7 @@ Delete the DB file from its configured path and restart `npm start` to regenerat
 
 ## Notes on repo size
 If you clone elsewhere, run `npm install` to recreate `node_modules`; you can safely delete the committed `node_modules` directory if you prefer and add it to `.gitignore`.
+
+
+pm2 start scripts/run-project-db.js --name dashboard
+>> pm2 save

@@ -32,6 +32,13 @@ export function setupTasksApp({ api, todayKey }) {
     await loadTasks();
   };
 
+  const formatHours = (val) => {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return '0';
+    if (n % 1 === 0) return n.toString();
+    return n.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+  };
+
   const renderTasks = () => {
     taskList.innerHTML = '';
     const sorted = [...tasks];
@@ -78,15 +85,36 @@ export function setupTasksApp({ api, todayKey }) {
           await loadTasks();
         });
 
+        const copyTaskBtn = document.createElement('button');
+        copyTaskBtn.className = 'task-copy';
+        copyTaskBtn.type = 'button';
+        copyTaskBtn.textContent = 'Copy';
+        copyTaskBtn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          const text = `${task.name || 'Untitled task'} (${formatHours(task.hours)})`;
+          try {
+            await navigator.clipboard.writeText(text);
+            copyTaskBtn.textContent = 'Copied!';
+          } catch {
+            copyTaskBtn.textContent = 'Failed';
+          }
+          setTimeout(() => { copyTaskBtn.textContent = 'Copy'; }, 1200);
+        });
+
         const removeBtn = document.createElement('button');
         removeBtn.className = 'task-remove';
         removeBtn.type = 'button';
         removeBtn.textContent = 'Remove';
         removeBtn.addEventListener('click', () => removeTask(task.id));
 
+        const rowActions = document.createElement('div');
+        rowActions.className = 'task-row-actions';
+        rowActions.appendChild(copyTaskBtn);
+        rowActions.appendChild(removeBtn);
+
         row.appendChild(nameSpan);
         row.appendChild(rowHoursInput);
-        row.appendChild(removeBtn);
+        row.appendChild(rowActions);
         taskList.appendChild(row);
       });
     }

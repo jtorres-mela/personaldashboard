@@ -12,11 +12,15 @@
 
     <!-- App Icon Row -->
     <div class="app-row">
-      <div class="app-icon" data-app="calc" title="Calculator">ðŸ”¢</div>
-      <div class="app-icon" data-app="notes" title="Notes">ðŸ“</div>
-      <div class="app-icon" data-app="tasks" title="Daily Tasks">âœ…</div>
-      <div class="app-icon" data-app="calendar" title="Calendar">ðŸ“…</div>
-      <div class="app-icon" data-app="jokes" title="Dad Jokes">ðŸ˜‚</div>
+      <div class="app-icon" data-app="calc" title="Calculator">&#x1F522;</div>
+      <div class="app-icon" data-app="notes" title="Notes">&#x1F4DD;</div>
+      <div class="app-icon" data-app="tasks" title="Daily Tasks">&#x2705;</div>
+      <div class="app-icon" data-app="calendar" title="Calendar">&#x1F4C5;</div>
+      <div class="app-icon" data-app="jokes" title="Dad Jokes">&#x1F602;</div>
+      <div class="app-icon" data-app="azure" title="Azure DevOps"><img class="app-icon-img" src="assets/azure-devops.png" alt="Azure DevOps"></div>
+      <div class="app-icon" data-app="reminders" title="Reminders">&#x23F0;</div>
+      <div class="app-icon" data-app="settings" title="Settings">&#x2699;&#xFE0F;</div>
+      <div class="app-icon" data-app="briefing" title="Morning Briefing">&#x2600;&#xFE0F;</div>
     </div>
 
     <!-- Dynamic App Display Area -->
@@ -28,7 +32,7 @@
     <div class="calculator">
       <div class="calc-top">
         <div>
-          <h2> ðŸ”¢ Calculator</h2>
+          <h2> &#x1F522; Calculator</h2>
           <div class="calc-status"></div>
         </div>
         <div class="calc-display" id="calcDisplay">
@@ -39,14 +43,14 @@
       <div class="calc-body">
         <div class="calc-buttons">
           <button data-action="clear" class="muted">AC</button>
-          <button data-action="backspace" class="muted">âŒ«</button>
-          <button data-value="/" class="operator">Ã·</button>
-          <button data-value="*" class="operator">Ã—</button>
+          <button data-action="backspace" class="muted">&#x232B;</button>
+          <button data-value="/" class="operator">&#x00F7;</button>
+          <button data-value="*" class="operator">&#x00D7;</button>
 
           <button data-value="7">7</button>
           <button data-value="8">8</button>
           <button data-value="9">9</button>
-          <button data-value="-" class="operator">âˆ’</button>
+          <button data-value="-" class="operator">&#x2212;</button>
 
           <button data-value="4">4</button>
           <button data-value="5">5</button>
@@ -72,7 +76,7 @@
   </template>
   <template id="app-notes">
     <div class="notes-app">
-      <h2>ðŸ“ Notes</h2>
+      <h2>&#x1F4DD; Notes</h2>
       <div class="notes-layout">
         <div class="notes-sidebar">
           <button id="newNoteBtn" class="notes-primary">+ New Note</button>
@@ -80,22 +84,18 @@
         </div>
         <div class="notes-main">
           <input id="noteTitle" type="text" placeholder="Note title" aria-label="Note title">
-          <textarea id="notesArea" placeholder="Type your notes here..." aria-label="Note body"></textarea>
-          <div class="note-preview">
-            <div class="note-preview__label">Preview</div>
-            <div id="notePreview" class="note-preview__body"></div>
-          </div>
+          <div id="noteEditor" class="note-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Note body" data-placeholder="Start typing... paste an image anywhere."></div>
           <div class="note-actions">
+            <span id="notesSavedStatus" class="status"></span>
             <button id="deleteNoteBtn" class="notes-danger">Delete Note</button>
           </div>
-          <div id="notesSavedStatus" class="status" style="margin-top: 0.25rem;"></div>
         </div>
       </div>
     </div>
   </template>
   <template id="app-tasks">
     <div class="tasks-app">
-      <h2>âœ… Daily Tasks</h2>
+      <h2>&#x2705; Daily Tasks</h2>
       <div class="task-date">
         <p class="tasks-subtitle" style="margin:0;">Track what you worked on.</p>
         <label for="taskDate" class="task-date__label">Date:</label>
@@ -110,7 +110,7 @@
         <div class="task-table__header">
           <span>Task</span>
           <span>Hours</span>
-          <span>Action</span>
+          <span style="text-align:right">Actions</span>
         </div>
         <div id="taskList" class="task-table__body"></div>
         <div class="task-table__footer">
@@ -130,13 +130,13 @@
     <div class="calendar-app">
       <div class="calendar-header">
         <div>
-          <h2>ðŸ“… Calendar</h2>
+          <h2>&#x1F4C5; Calendar</h2>
           <div class="calendar-subtitle">Plan days and see linked tasks</div>
         </div>
         <div class="calendar-nav">
-          <button id="calPrev">â†</button>
+          <button id="calPrev">&#x2190;</button>
           <div id="calMonthLabel"></div>
-          <button id="calNext">â†’</button>
+          <button id="calNext">&#x2192;</button>
         </div>
       </div>
       <div class="calendar-body">
@@ -167,7 +167,7 @@
   <template id="app-jokes">
     <div class="joke-app">
       <div>
-        <h2>ðŸ˜‚ Dad Jokes</h2>
+        <h2>&#x1F602; Dad Jokes</h2>
         
       </div>
       <div class="joke-card">
@@ -180,8 +180,99 @@
     </div>
   </template>
 
+  <template id="app-briefing">
+    <div class="briefing-app">
+      <div class="briefing-header">
+        <div>
+          <h2 id="briefingGreeting">&#x2600;&#xFE0F; Morning Briefing</h2>
+          <div id="briefingSubtitle" class="briefing-subtitle"></div>
+        </div>
+        <button id="briefingRefreshBtn" type="button">Refresh</button>
+      </div>
+      <div id="briefingStatus" class="status" aria-live="polite"></div>
+      <div id="briefingBody" class="briefing-body"></div>
+    </div>
+  </template>
+  <template id="app-azure">
+    <div class="azure-app">
+      <div class="azure-header">
+        <h2><img class="azure-title-icon" src="assets/azure-devops.png" alt=""> Azure DevOps</h2>
+        <button id="azureRefreshBtn" type="button">Refresh</button>
+      </div>
+      <div id="azureUnconfigured" class="azure-unconfigured" hidden>
+        Connect Azure DevOps in Settings (&#x2699;&#xFE0F;) to see work items assigned to you.
+      </div>
+      <div id="azureStatus" class="status" aria-live="polite"></div>
+      <div id="azureFilters" class="azure-filters"></div>
+      <div id="azureList" class="azure-list"></div>
+    </div>
+  </template>
+  <template id="app-reminders">
+    <div class="reminders-app">
+      <h2>&#x23F0; Reminders</h2>
+      <div class="reminder-entry">
+        <input id="reminderTitle" type="text" placeholder="Remind me to..." aria-label="Reminder title">
+        <input id="reminderDue" type="datetime-local" aria-label="Due date and time">
+        <button id="addReminderBtn" type="button">Add</button>
+      </div>
+      <div id="reminderError" class="status tasks-error" aria-live="polite"></div>
+      <div id="reminderList" class="reminder-list"></div>
+      <details class="reminder-completed">
+        <summary>Completed</summary>
+        <div id="reminderCompletedList" class="reminder-list"></div>
+      </details>
+    </div>
+  </template>
+  <template id="app-settings">
+    <div class="settings-app">
+      <h2>&#x2699;&#xFE0F; Settings</h2>
+      <section class="settings-section">
+        <h3>Background images</h3>
+        <p class="settings-hint">Add image URLs to replace the built-in backgrounds. A random one loads on each new tab.</p>
+        <div class="settings-entry">
+          <input id="bgUrlInput" type="text" placeholder="https://example.com/image.jpg" aria-label="Background image URL">
+          <button id="addBgBtn" type="button">Add</button>
+        </div>
+        <div id="bgList" class="bg-list"></div>
+        <div class="settings-field">
+          <label for="bgRotateSelect">Rotate while page is open:</label>
+          <select id="bgRotateSelect">
+            <option value="0">Off</option>
+            <option value="60">Every minute</option>
+            <option value="300">Every 5 minutes</option>
+            <option value="900">Every 15 minutes</option>
+            <option value="3600">Every hour</option>
+          </select>
+        </div>
+        <div id="bgStatus" class="status" aria-live="polite"></div>
+      </section>
+      <section class="settings-section">
+        <h3>Azure DevOps</h3>
+        <p class="settings-hint">The PAT is stored only in the local database and never sent to the browser. It needs the <strong>Work Items (Read)</strong> scope.</p>
+        <div class="settings-field">
+          <label for="azureOrgInput">Organization URL:</label>
+          <input id="azureOrgInput" type="text" placeholder="https://dev.azure.com/your-org">
+        </div>
+        <div class="settings-field">
+          <label for="azureProjectInput">Project:</label>
+          <input id="azureProjectInput" type="text" placeholder="Project name">
+        </div>
+        <div class="settings-field">
+          <label for="azurePatInput">Personal Access Token:</label>
+          <input id="azurePatInput" type="password" placeholder="Personal Access Token" autocomplete="off">
+        </div>
+        <div class="settings-actions">
+          <button id="azureSaveBtn" type="button">Save</button>
+          <button id="azureTestBtn" type="button">Test connection</button>
+          <button id="azureClearBtn" type="button" class="task-remove">Clear configuration</button>
+        </div>
+        <div id="azureConfigStatus" class="status" aria-live="polite"></div>
+      </section>
+    </div>
+  </template>
+
   <!-- Scripts -->
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
   <script type="module" src="app.js?v=1"></script>
 </body>
 </html>
